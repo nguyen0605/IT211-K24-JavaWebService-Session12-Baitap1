@@ -1,0 +1,133 @@
+{
+  "info": {
+    "_postman_id": "bt1-book-api-collection",
+    "name": "BT1 - Book API (AOP Logging)",
+    "description": "Kiểm thử CRUD /api/books - Spring Boot bt1 (port 8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books"
+      },
+      "response": []
+    },
+    {
+      "name": "GET Book By ID - Success (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/1"
+      },
+      "response": []
+    },
+    {
+      "name": "GET Book By ID - Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/999"
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Book - Success (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Design Patterns\",\n  \"author\": \"Gang of Four\",\n  \"price\": 45.99\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Book - Bad Request (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"author\": \"Unknown\",\n  \"price\": -1\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Book - Success (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code (Updated)\",\n  \"author\": \"Robert Martin\",\n  \"price\": 34.99\n}"
+        },
+        "url": "{{baseUrl}}/api/books/1"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Book - Not Found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Unknown Book\",\n  \"author\": \"Unknown\",\n  \"price\": 10.0\n}"
+        },
+        "url": "{{baseUrl}}/api/books/999"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Book - Success (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/2"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Book - Not Found (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/999"
+      },
+      "response": []
+    }
+  ]
+}
